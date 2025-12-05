@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch Web Application</title>
+
+    <style>
+        body {
+            background: #1e1e2f;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #timer {
+            font-size: 50px;
+            margin-top: 20px;
+        }
+
+        .buttons button {
+            padding: 12px 22px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #start { background: #28a745; color: white; }
+        #pause { background: #ffc107; color: black; }
+        #reset { background: #dc3545; color: white; }
+        #lap { background: #17a2b8; color: white; }
+
+        #laps {
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        #laps li {
+            margin: 5px 0;
+            background: #2e2e42;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Stopwatch Web Application</h1>
+
+    <div id="timer">00:00:00</div>
+
+    <div class="buttons">
+        <button id="start">Start</button>
+        <button id="pause">Pause</button>
+        <button id="reset">Reset</button>
+        <button id="lap">Lap</button>
+    </div>
+
+    <ul id="laps"></ul>
+
+    <script>
+        let timerDisplay = document.getElementById("timer");
+        let startBtn = document.getElementById("start");
+        let pauseBtn = document.getElementById("pause");
+        let resetBtn = document.getElementById("reset");
+        let lapBtn = document.getElementById("lap");
+        let lapsContainer = document.getElementById("laps");
+
+        let seconds = 0;
+        let interval = null;
+
+        function updateTimer() {
+            let hrs = Math.floor(seconds / 3600);
+            let mins = Math.floor((seconds % 3600) / 60);
+            let secs = seconds % 60;
+
+            timerDisplay.textContent = 
+                (hrs < 10 ? "0" + hrs : hrs) + ":" +
+                (mins < 10 ? "0" + mins : mins) + ":" +
+                (secs < 10 ? "0" + secs : secs);
+        }
+
+        startBtn.addEventListener("click", () => {
+            if (interval) return;
+            interval = setInterval(() => {
+                seconds++;
+                updateTimer();
+            }, 1000);
+        });
+
+        pauseBtn.addEventListener("click", () => {
+            clearInterval(interval);
+            interval = null;
+        });
+
+        resetBtn.addEventListener("click", () => {
+            clearInterval(interval);
+            interval = null;
+            seconds = 0;
+            updateTimer();
+            lapsContainer.innerHTML = "";
+        });
+
+        lapBtn.addEventListener("click", () => {
+            let li = document.createElement("li");
+            li.innerText = "Lap: " + timerDisplay.textContent;
+            lapsContainer.appendChild(li);
+        });
+    </script>
+
+</body>
+</html>
